@@ -12,3 +12,12 @@ class TestBurger:
         burger = Burger()
         assert burger.bun is None
         assert burger.ingredients == []
+
+    def test_set_buns(self):
+        """Тест установки булочки"""
+        burger = Burger()
+        mock_bun = Mock(spec=Bun)
+        
+        burger.set_buns(mock_bun)
+        
+        assert burger.bun == mock_bun
