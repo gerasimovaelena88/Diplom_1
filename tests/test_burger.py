@@ -1,0 +1,14 @@
+import pytest
+from unittest.mock import Mock, patch
+from praktikum.burger import Burger
+from praktikum.bun import Bun
+from praktikum.ingredient import Ingredient
+from praktikum.ingredient_types import INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING
+class TestBurger:
+    
+    # Тесты для __init__
+    def test_burger_init(self):
+        """Тест инициализации бургера"""
+        burger = Burger()
+        assert burger.bun is None
+        assert burger.ingredients == []
