@@ -125,4 +125,17 @@ class TestBurger:
         burger.move_ingredient(1, 1)
         
         assert burger.ingredients == original_order
+
+    def test_move_ingredient_out_of_bounds(self):
+        """Тест перемещения с неверными индексами"""
+        burger = Burger()
+        mock_ingredients = [Mock(spec=Ingredient) for _ in range(2)]
         
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        with pytest.raises(IndexError):
+            burger.move_ingredient(5, 0)
+        
+        burger.move_ingredient(0, 5)
+        assert len(burger.ingredients) == 2
