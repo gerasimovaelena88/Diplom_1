@@ -74,4 +74,11 @@ class TestBurger:
         
         expected_ingredients = [mock_ingredients[i] for i in range(3) if i != index_to_remove]
         assert burger.ingredients == expected_ingredients
+
+    def test_remove_ingredient_empty_burger(self):
+        """Тест удаления ингредиента из пустого бургера"""
+        burger = Burger()
         
+        with pytest.raises(IndexError):
+            burger.remove_ingredient(0)
+            
