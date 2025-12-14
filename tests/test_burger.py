@@ -247,4 +247,40 @@ class TestBurger:
         
         assert receipt == expected_receipt
         assert mock_bun.get_name.call_count == 2
+
+    def test_get_receipt_with_ingredients(self):
+        """Тест получения чека с ингредиентами"""
+        burger = Burger()
+        
+        # Мокаем булочку
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_name.return_value = "White Bun"
+        mock_bun.get_price.return_value = 50.0
+        
+        # Мокаем ингредиенты
+        mock_ingredient1 = Mock(spec=Ingredient)
+        mock_ingredient1.get_type.return_value = "SAUCE"
+        mock_ingredient1.get_name.return_value = "Ketchup"
+        mock_ingredient1.get_price.return_value = 30.0
+        
+        mock_ingredient2 = Mock(spec=Ingredient)
+        mock_ingredient2.get_type.return_value = "FILLING"
+        mock_ingredient2.get_name.return_value = "Cheese"
+        mock_ingredient2.get_price.return_value = 40.0
+        
+        burger.set_buns(mock_bun)
+        burger.add_ingredient(mock_ingredient1)
+        burger.add_ingredient(mock_ingredient2)
+        
+        receipt = burger.get_receipt()
+        
+        expected_receipt = (
+            "(==== White Bun ====)\n"
+            "= sauce Ketchup =\n"
+            "= filling Cheese =\n"
+            "(==== White Bun ====)\n\n"
+            "Price: 170.0"
+        )
+        
+        assert receipt == expected_receipt
         
