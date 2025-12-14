@@ -366,4 +366,14 @@ class TestBurger:
         # Проверяем, что в чеке тип ингредиента в нижнем регистре
         assert "= sauce Garlic =" in receipt
         assert "= SAUCE Garlic =" not in receipt
+
+    def test_get_receipt_without_bun(self):
+        """Тест проверяет, что get_receipt выбрасывает AttributeError"""
+        burger = Burger()
         
+        # ДОЛЖЕН выбросить AttributeError
+        with pytest.raises(AttributeError) as exc_info:
+            burger.get_receipt()
+        
+        # Проверку сообщения об ошибке
+        assert "'NoneType' object has no attribute 'get_name'" in str(exc_info.value)
