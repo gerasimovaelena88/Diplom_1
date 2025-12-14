@@ -45,4 +45,19 @@ class TestBurger:
         
         assert len(burger.ingredients) == num_ingredients
         assert burger.ingredients == mock_ingredients
+
+    # Тесты для remove_ingredient
+    def test_remove_ingredient(self):
+        """Тест удаления ингредиента"""
+        burger = Burger()
+        mock_ingredients = [Mock(spec=Ingredient) for _ in range(3)]
+        
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        burger.remove_ingredient(1)
+        
+        assert len(burger.ingredients) == 2
+        assert burger.ingredients[0] == mock_ingredients[0]
+        assert burger.ingredients[1] == mock_ingredients[2]
         
