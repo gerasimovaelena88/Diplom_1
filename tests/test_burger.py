@@ -283,4 +283,65 @@ class TestBurger:
         )
         
         assert receipt == expected_receipt
+
+    @pytest.mark.parametrize('bun_name,ingredient_data,expected_lines', [
+        (
+            "Sesame Bun",
+            [("SAUCE", "Mayo"), ("FILLING", "Beef")],
+            [
+                "(==== Sesame Bun ====)",
+                "= sauce Mayo =",
+                "= filling Beef =",
+                "(==== Sesame Bun ====)",
+                "",
+                "Price: "
+            ]
+        ),
+        (
+            "Whole Wheat",
+            [("FILLING", "Chicken"), ("SAUCE", "BBQ"), ("FILLING", "Bacon")],
+            [
+                "(==== Whole Wheat ====)",
+                "= filling Chicken =",
+                "= sauce BBQ =",
+                "= filling Bacon =",
+                "(==== Whole Wheat ====)",
+                "",
+                "Price: "
+            ]
+        ),
+    ])
+    def test_get_receipt_parametrized(self, bun_name, ingredient_data, expected_lines):
+        """Параметризованный тест получения чека"""
+        burger = Burger()
+        
+        # Мокаем булочку
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_name.return_value = bun_name
+        mock_bun.get_price.return_value = 100.0  # Любая цена для теста
+        
+        # Мокаем ингредиенты
+        mock_ingredients = []
+        total_price = 200.0  # Цена двух булочек
+        
+        for ingredient_type, ingredient_name in ingredient_data:
+            mock_ing = Mock(spec=Ingredient)
+            mock_ing.get_type.return_value = ingredient_type
+            mock_ing.get_name.return_value = ingredient_name
+            mock_ing.get_price.return_value = 50.0  # Любая цена для теста
+            total_price += 50.0
+            mock_ingredients.append(mock_ing)
+        
+        burger.set_buns(mock_bun)
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        receipt = burger.get_receipt()
+        
+        # Проверяем, что все ожидаемые строки присутствуют
+        for line in expected_lines:
+            assert line in receipt
+        
+        # Проверяем строку с ценой
+        assert f"Price: {total_price}" in receipt
         
