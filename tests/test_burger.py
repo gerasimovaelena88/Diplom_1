@@ -33,3 +33,16 @@ class TestBurger:
         
         assert len(burger.ingredients) == 1
         assert burger.ingredients[0] == mock_ingredient
+
+    @pytest.mark.parametrize('num_ingredients', [2, 5, 10])
+    def test_add_multiple_ingredients(self, num_ingredients):
+        """Тест добавления нескольких ингредиентов"""
+        burger = Burger()
+        mock_ingredients = [Mock(spec=Ingredient) for _ in range(num_ingredients)]
+        
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        assert len(burger.ingredients) == num_ingredients
+        assert burger.ingredients == mock_ingredients
+        
