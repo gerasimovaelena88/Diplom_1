@@ -89,4 +89,27 @@ class TestBurger:
         
         with pytest.raises(IndexError):
             burger.remove_ingredient(5)
-            
+
+    # Тесты для move_ingredient
+    @pytest.mark.parametrize('initial_index,new_index', [
+        (0, 1),  # Первый на второе место
+        (1, 0),  # Второй на первое место
+        (0, 2),  # Первый на последнее место
+        (2, 0),  # Последний на первое место
+    ])
+    def test_move_ingredient(self, initial_index, new_index):
+        """Тест перемещения ингредиента"""
+        burger = Burger()
+        mock_ingredients = [Mock(spec=Ingredient) for _ in range(3)]
+        
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        ingredient_to_move = mock_ingredients[initial_index]
+        burger.move_ingredient(initial_index, new_index)
+        
+        # Проверяем, что ингредиент переместился
+        assert burger.ingredients[new_index] == ingredient_to_move
+        # Проверяем общее количество
+        assert len(burger.ingredients) == 3
+        
