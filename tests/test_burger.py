@@ -81,4 +81,12 @@ class TestBurger:
         
         with pytest.raises(IndexError):
             burger.remove_ingredient(0)
+
+    def test_remove_ingredient_invalid_index(self):
+        """Тест удаления ингредиента с неверным индексом"""
+        burger = Burger()
+        burger.add_ingredient(Mock(spec=Ingredient))
+        
+        with pytest.raises(IndexError):
+            burger.remove_ingredient(5)
             
