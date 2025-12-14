@@ -112,4 +112,17 @@ class TestBurger:
         assert burger.ingredients[new_index] == ingredient_to_move
         # Проверяем общее количество
         assert len(burger.ingredients) == 3
+
+    def test_move_ingredient_same_position(self):
+        """Тест перемещения ингредиента на ту же позицию"""
+        burger = Burger()
+        mock_ingredients = [Mock(spec=Ingredient) for _ in range(3)]
+        
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        original_order = burger.ingredients.copy()
+        burger.move_ingredient(1, 1)
+        
+        assert burger.ingredients == original_order
         
