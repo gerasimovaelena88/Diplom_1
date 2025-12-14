@@ -181,4 +181,19 @@ class TestBurger:
         mock_bun.get_price.assert_called_once()
         mock_ingredient1.get_price.assert_called_once()
         mock_ingredient2.get_price.assert_called_once()
+
+    def test_get_price_without_bun(self):
+        """Тест что get_price выбрасывает AttributeError без булочки"""
+        burger = Burger()
+        mock_ingredient = Mock(spec=Ingredient)
+        mock_ingredient.get_price.return_value = 30.0
         
+        burger.add_ingredient(mock_ingredient)
+        
+        # ДОЛЖЕН выбросить AttributeError при попытке вызвать None.get_price()
+        with pytest.raises(AttributeError) as exc_info:
+            burger.get_price()
+
+        # Проверить сообщение ошибки
+        assert "'NoneType' object has no attribute 'get_price'" in str(exc_info.value)
+    
