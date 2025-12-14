@@ -60,4 +60,18 @@ class TestBurger:
         assert len(burger.ingredients) == 2
         assert burger.ingredients[0] == mock_ingredients[0]
         assert burger.ingredients[1] == mock_ingredients[2]
+
+    @pytest.mark.parametrize('index_to_remove', [0, 1, 2])
+    def test_remove_ingredient_different_positions(self, index_to_remove):
+        """Тест удаления ингредиента из разных позиций"""
+        burger = Burger()
+        mock_ingredients = [Mock(spec=Ingredient) for _ in range(3)]
+        
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        burger.remove_ingredient(index_to_remove)
+        
+        expected_ingredients = [mock_ingredients[i] for i in range(3) if i != index_to_remove]
+        assert burger.ingredients == expected_ingredients
         
