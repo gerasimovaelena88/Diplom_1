@@ -154,4 +154,31 @@ class TestBurger:
         # Булочка учитывается дважды (верхняя и нижняя)
         assert price == 200.0
         mock_bun.get_price.assert_called_once()
+
+    def test_get_price_with_ingredients(self):
+        """Тест расчета цены с булочкой и ингредиентами"""
+        burger = Burger()
+        
+        # Мокаем булочку
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_price.return_value = 50.0
+        
+        # Мокаем ингредиенты
+        mock_ingredient1 = Mock(spec=Ingredient)
+        mock_ingredient1.get_price.return_value = 30.0
+        
+        mock_ingredient2 = Mock(spec=Ingredient)
+        mock_ingredient2.get_price.return_value = 20.0
+        
+        burger.set_buns(mock_bun)
+        burger.add_ingredient(mock_ingredient1)
+        burger.add_ingredient(mock_ingredient2)
+        
+        price = burger.get_price()
+        
+        # Ожидаемая цена: 50*2 + 30 + 20 = 150
+        assert price == 150.0
+        mock_bun.get_price.assert_called_once()
+        mock_ingredient1.get_price.assert_called_once()
+        mock_ingredient2.get_price.assert_called_once()
         
