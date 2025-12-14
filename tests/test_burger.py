@@ -196,4 +196,35 @@ class TestBurger:
 
         # Проверить сообщение ошибки
         assert "'NoneType' object has no attribute 'get_price'" in str(exc_info.value)
+
+    @pytest.mark.parametrize('bun_price,ingredient_prices,expected', [
+    (100, [50, 75], 325),      # 100*2 + 50 + 75 = 325
+    (50, [30, 20, 10], 160),   # 50*2 + 30 + 20 + 10 = 160
+    (200, [], 400),            # 200*2 + 0 = 400
+    (75.5, [25.25, 15.75], 192.0),  # ИСПРАВЛЕНО: 75.5*2 + 25.25 + 15.75 = 192.0
+    ])
+    def test_get_price_parametrized(self, bun_price, ingredient_prices, expected):
+        """Параметризованный тест расчета цены"""
+        burger = Burger()
+        
+        # Мокаем булочку
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_price.return_value = bun_price
+        
+        # Мокаем ингредиенты
+        mock_ingredients = []
+        for price in ingredient_prices:
+            mock_ing = Mock(spec=Ingredient)
+            mock_ing.get_price.return_value = price
+            mock_ingredients.append(mock_ing)
+        
+        burger.set_buns(mock_bun)
+        for ingredient in mock_ingredients:
+            burger.add_ingredient(ingredient)
+        
+        actual_price = burger.get_price()
+        
+        # Используем approx для сравнения дробных чисел
+        assert actual_price == pytest.approx(expected, rel=1e-9)
+
     
