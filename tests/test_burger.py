@@ -227,4 +227,24 @@ class TestBurger:
         # Используем approx для сравнения дробных чисел
         assert actual_price == pytest.approx(expected, rel=1e-9)
 
-    
+    # Тесты для get_receipt
+    def test_get_receipt_with_bun_only(self):
+        """Тест получения чека только с булочкой"""
+        burger = Burger()
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_name.return_value = "Black Bun"
+        mock_bun.get_price.return_value = 100.0
+        
+        burger.set_buns(mock_bun)
+        
+        receipt = burger.get_receipt()
+        
+        expected_receipt = (
+            "(==== Black Bun ====)\n"
+            "(==== Black Bun ====)\n\n"
+            "Price: 200.0"
+        )
+        
+        assert receipt == expected_receipt
+        assert mock_bun.get_name.call_count == 2
+        
