@@ -139,3 +139,19 @@ class TestBurger:
         
         burger.move_ingredient(0, 5)
         assert len(burger.ingredients) == 2
+
+    # Тесты для get_price
+    def test_get_price_with_bun_only(self):
+        """Тест расчета цены только с булочкой"""
+        burger = Burger()
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_price.return_value = 100.0
+        
+        burger.set_buns(mock_bun)
+        
+        price = burger.get_price()
+        
+        # Булочка учитывается дважды (верхняя и нижняя)
+        assert price == 200.0
+        mock_bun.get_price.assert_called_once()
+        
