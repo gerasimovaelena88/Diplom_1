@@ -344,4 +344,26 @@ class TestBurger:
         
         # Проверяем строку с ценой
         assert f"Price: {total_price}" in receipt
+
+    def test_get_receipt_ingredient_type_lowercase(self):
+        """Тест, что тип ингредиента приводится к нижнему регистру"""
+        burger = Burger()
+        
+        mock_bun = Mock(spec=Bun)
+        mock_bun.get_name.return_value = "Bun"
+        mock_bun.get_price.return_value = 100.0
+        
+        mock_ingredient = Mock(spec=Ingredient)
+        mock_ingredient.get_type.return_value = "SAUCE"  # Верхний регистр
+        mock_ingredient.get_name.return_value = "Garlic"
+        mock_ingredient.get_price.return_value = 50.0
+        
+        burger.set_buns(mock_bun)
+        burger.add_ingredient(mock_ingredient)
+        
+        receipt = burger.get_receipt()
+        
+        # Проверяем, что в чеке тип ингредиента в нижнем регистре
+        assert "= sauce Garlic =" in receipt
+        assert "= SAUCE Garlic =" not in receipt
         
